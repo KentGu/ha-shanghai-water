@@ -1,0 +1,11 @@
+{
+  "domain": "shanghai_water",
+  "name": "Shanghai Water (\u4e0a\u6d77\u6c34\u52a1 \u00b7 \u6d66\u4e1c\u5a01\u7acb\u96c5)",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/KentGu/ha-shanghai-water",
+  "iot_class": "cloud_polling",
+  "integration_type": "service",
+  "requirements": [],
+  "version": "0.1.0"
+}

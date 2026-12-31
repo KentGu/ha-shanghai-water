@@ -1,0 +1,74 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "先在官方微信威客服绑定自家销根号。提交将向浦东威立雅历史接口发送查询。接口未验证，暂不支持网页登录。",
+        "data": {
+          "account": "销根号",
+          "confirmed": "确认已核对号码且有权查询"
+        }
+      },
+      "reauth_confirm": {
+        "description": "请通过官方渠道核实绑定后重试。需要交互登录时请停止，当前不支持传入凭据。"
+      }
+    },
+    "error": {
+      "invalid_account": "请输入数字销根号",
+      "ownership": "请确认查询权限",
+      "invalid_auth": "需要授权或发生跳转，请核查官方登录要求",
+      "invalid_response": "账单响应异常，请核对销根号及服务状态",
+      "no_bills": "未查到账单，请核对销根号和绑定",
+      "cannot_connect": "连接失败或限流，请稍后再试"
+    },
+    "abort": {
+      "already_configured": "账户已存在",
+      "reauth_successful": "重新验证成功"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "hours": "刷新间隔（24 至 168 小时）"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "meter": {
+        "name": "最新抄表读数"
+      },
+      "usage": {
+        "name": "本期用水量"
+      },
+      "sewage": {
+        "name": "污水计费量"
+      },
+      "water_fee": {
+        "name": "水费"
+      },
+      "sewage_fee": {
+        "name": "污水处理费"
+      },
+      "total": {
+        "name": "账单总价"
+      },
+      "period": {
+        "name": "账期"
+      },
+      "read_date": {
+        "name": "本次抄表日"
+      },
+      "next_date": {
+        "name": "下次抄表日"
+      },
+      "status": {
+        "name": "缴费状态"
+      },
+      "synced": {
+        "name": "最近同步时间"
+      }
+    }
+  }
+}

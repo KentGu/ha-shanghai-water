@@ -1,0 +1,74 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Bind your own account via the official WeChat service first. Submission queries the unverified historical endpoint. Interactive login is unsupported.",
+        "data": {
+          "account": "Account number",
+          "confirmed": "I verified the number and am authorized to query it"
+        }
+      },
+      "reauth_confirm": {
+        "description": "Check official binding before retrying. Stop if interactive login is required."
+      }
+    },
+    "error": {
+      "invalid_account": "Enter digits only",
+      "ownership": "Confirm authorization",
+      "invalid_auth": "Authorization or redirect required",
+      "invalid_response": "Unexpected response. Verify number and service",
+      "no_bills": "No bills. Check number and binding",
+      "cannot_connect": "Connection failed or rate limited"
+    },
+    "abort": {
+      "already_configured": "Already configured",
+      "reauth_successful": "Revalidated"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "hours": "Refresh interval (24–168 hours)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "meter": {
+        "name": "Meter reading"
+      },
+      "usage": {
+        "name": "Period consumption"
+      },
+      "sewage": {
+        "name": "Billed sewage volume"
+      },
+      "water_fee": {
+        "name": "Water fee"
+      },
+      "sewage_fee": {
+        "name": "Sewage fee"
+      },
+      "total": {
+        "name": "Bill total"
+      },
+      "period": {
+        "name": "Billing period"
+      },
+      "read_date": {
+        "name": "Reading date"
+      },
+      "next_date": {
+        "name": "Next reading"
+      },
+      "status": {
+        "name": "Payment status"
+      },
+      "synced": {
+        "name": "Last sync"
+      }
+    }
+  }
+}

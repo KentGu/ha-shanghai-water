@@ -1,0 +1,4 @@
+{
+  "code": "1",
+  "data": "[{\"YEAR\":\"2027\",\"MONTH\":1,\"WATERNUM\":\"8.50\",\"DIRTYNUM\":8.5,\"METERDATA\":3,\"PREVMETERDATA\":998,\"WATERFEE\":17,\"DIRTYFEE\":\"4.25\",\"SUMPAY\":\"22.00\",\"BILLSTATUS\":\"未缴\",\"COPYMETERDATE\":\"2026-12-30 00:00:00\",\"NEXTDATE\":\"2027-02-28\"},{\"YEAR\":2026,\"MONTH\":\"12\",\"METERDATA\":\"998\",\"WATERNUM\":0}]"
+}

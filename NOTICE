@@ -1,0 +1,6 @@
+Shanghai Water for Home Assistant
+Protocol reference: xudingjun3131/sgcc_shgas_veolia, scripts/data_fetcher.py,
+_get_pdwly_data, Apache License 2.0 (see LICENSE).
+https://github.com/xudingjun3131/sgcc_shgas_veolia
+Independent implementation. No upstream executable code included.
+Architecture inspiration only: https://github.com/songzh96/ha-shanghai-gas
