@@ -79,7 +79,7 @@ async def test_lifecycle(hass):
     assert (await submit(hass, " 000 "))["reason"] == "already_configured"
     assert (await submit(hass, "001"))["result"].entry_id != entry.entry_id
     await hass.async_block_till_done()
-    assert len(hass.states.async_all("sensor")) == 22
+    assert len(hass.states.async_all("sensor")) == 24
     coordinator = entry.runtime_data
     assert coordinator.update_interval.total_seconds() == 86400
     synced = coordinator.synced
@@ -88,7 +88,7 @@ async def test_lifecycle(hass):
     assert coordinator.synced == synced
     assert (
         sum(state.state == "unavailable" for state in hass.states.async_all("sensor"))
-        == 11
+        == 12
     )
     await coordinator.async_refresh()
     assert all(
@@ -133,7 +133,10 @@ async def test_states(hass):
     await hass.async_block_till_done()
     sensors = hass.states.async_all("sensor")
     volumes = [s for s in sensors if s.attributes.get("device_class") == "water"]
-    assert len(volumes) == 3
+    assert len(volumes) == 4
+    (energy,) = [s for s in volumes if s.attributes.get("state_class") == "total"]
+    assert energy.state == "unknown"
+    volumes.remove(energy)
     assert sorted(float(s.state) for s in volumes) == [3, 8.5, 8.5]
     assert all(
         s.attributes["unit_of_measurement"] == "m³"
@@ -143,4 +146,44 @@ async def test_states(hass):
     assert sum(s.attributes.get("unit_of_measurement") == "CNY" for s in sensors) == 3
     bills = next(s.attributes["bills"] for s in sensors if s.state == "2027-01")
     assert bills[0]["usage"] == "8.50" and bills[1]["total"] is None
+    assert await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_energy_setup_and_reload(hass):
+    from .test_energy import A, B, C
+
+    def data(*rows):
+        return tuple(
+            api.Bill(
+                **row,
+                sewage=None,
+                water_fee=None,
+                sewage_fee=None,
+                total=None,
+                next_date=None,
+                status=None,
+            )
+            for row in rows
+        )
+
+    with patch.object(api.Client, "fetch", return_value=data(B, A)):
+        entry = (await submit(hass))["result"]
+        await hass.async_block_till_done()
+        (meter,) = [
+            s
+            for s in hass.states.async_all("sensor")
+            if s.attributes.get("state_class") == "total"
+        ]
+        assert float(meter.state) == 50 and meter.attributes["device_class"] == "water"
+        assert (
+            meter.attributes["unit_of_measurement"] == "m³"
+            and "last_reset" not in meter.attributes
+        )
+    with patch.object(api.Client, "fetch", return_value=data(C, B, A)):
+        await hass.config_entries.async_reload(entry.entry_id)
+        await hass.async_block_till_done()
+        assert float(hass.states.get(meter.entity_id).state) == 53.5
+    with patch.object(api.Client, "fetch", return_value=data(B, A)):
+        await entry.runtime_data.async_refresh()
+        assert hass.states.get(meter.entity_id).state == "unknown"
     assert await hass.config_entries.async_unload(entry.entry_id)

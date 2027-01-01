@@ -68,6 +68,9 @@
       },
       "synced": {
         "name": "Last sync"
+      },
+      "energy_meter": {
+        "name": "Energy meter (bill readings)"
       }
     }
   }
